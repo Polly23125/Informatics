@@ -12,6 +12,7 @@ class List{
 public:
     Node* head = nullptr;
     int size = 0;
+
     bool insert(unsigned int id, int  value);
     bool get(unsigned int id, int* value);
     bool erase (unsigned int id);
@@ -36,6 +37,7 @@ public:
     bool insert(unsigned int id, int  value);
     bool get(unsigned int id, int* value);
     bool erase (unsigned int id);
+    bool rehash(int new_m);
     ~hash_table(){
         for (int i = 0; i < m_; i++){
             Node* n = table_[i].head;
@@ -44,9 +46,8 @@ public:
                 n = n->next;
                 delete n0;
             }
-            std::cout << "Delete" << '\n';
-            delete table_;
         }
+        delete[] table_;
     }
 };
 
